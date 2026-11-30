@@ -1,5 +1,5 @@
 // ── Locale types ──────────────────────────────────────
-import { localeString, localeText } from "./locale";
+import { localeString, localeText, localeTags, localeSlug } from "./locale";
 
 // ── Shared object types ───────────────────────────────
 import { seo } from "./seo";
@@ -34,6 +34,8 @@ import { order } from "./order";
 export const schemaTypes = [
   localeString,
   localeText,
+  localeTags,
+  localeSlug,
   seo,
   homePage,
   aboutPage,
