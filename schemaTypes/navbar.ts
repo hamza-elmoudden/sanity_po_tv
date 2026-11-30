@@ -15,5 +15,11 @@ export const navBar = defineType({
         },
       ],
     }),
+    defineField({
+      name: "ctaLabel",
+      title: "CTA Button Label",
+      type: "localeString",
+      description: "Navbar button text. Empty = the site's default (\"Subscribe now\").",
+    }),
   ],
 });
