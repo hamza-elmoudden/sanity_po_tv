@@ -15,6 +15,13 @@ export const contactInfo = defineType({
       validation: (R) => R.regex(/^\+?[0-9\s\-()]{7,20}$/, { name: 'phone number' }),
     }),
     defineField({
+      name: 'whatsappIcon',
+      title: 'WhatsApp Icon',
+      type: 'image',
+      description: 'Icon shown in the footer instead of the WhatsApp number (square SVG or PNG works best).',
+      options: { accept: 'image/svg+xml,image/png,image/webp,image/jpeg' },
+    }),
+    defineField({
       name: 'email',
       title: 'Email Address',
       type: 'string',
