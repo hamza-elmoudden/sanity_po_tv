@@ -57,7 +57,7 @@ export const localeText = defineType({
 })
 
 /**
- * localeTags — translated list of tags (e.g. SEO keywords)
+ * localeTags — translated keywords as free text, comma-separated (e.g. SEO keywords)
  * Usage:  type: 'localeTags'
  */
 export const localeTags = defineType({
@@ -71,9 +71,8 @@ export const localeTags = defineType({
     defineField({
       name: lang.id,
       title: lang.title,
-      type: 'array',
-      of: [{ type: 'string' }],
-      options: { layout: 'tags' },
+      type: 'text',
+      rows: 3,
       fieldset: lang.isDefault ? undefined : 'translations',
     })
   ),
