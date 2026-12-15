@@ -26,32 +26,37 @@ export const plan = defineType({
     }),
     defineField({
       name: "price",
-      title: "Price",
+      title: "Price (PLN, zł)",
       type: "number",
       validation: (R) => R.required().positive(),
     }),
     defineField({
-      name: "currency",
-      title: "Currency",
-      type: "string",
-      options: {
-        list: [
-          { title: "Polish złoty (zł)", value: "PLN" },
-          { title: "Euro (€)", value: "EUR" },
-          { title: "US dollar ($)", value: "USD" },
-          { title: "British pound (£)", value: "GBP" },
-        ],
-        layout: "radio",
-        direction: "horizontal",
-      },
-      initialValue: "PLN",
-      validation: (R) => R.required(),
-    }),
-    defineField({
       name: "oldPrice",
-      title: "Old Price",
+      title: "Old Price (PLN, zł)",
       type: "number",
       validation: (R) => R.positive(),
+    }),
+    defineField({
+      name: "priceEur",
+      title: "Price (EUR, €)",
+      type: "number",
+      validation: (R) => R.required().positive(),
+    }),
+    defineField({
+      name: "oldPriceEur",
+      title: "Old Price (EUR, €)",
+      type: "number",
+      validation: (R) => R.positive(),
+    }),
+    // Replaced by the separate PLN and EUR prices. Only shown on plans still set to another
+    // currency, because the website formats `price` with this value.
+    defineField({
+      name: "currency",
+      title: "Currency (old setting)",
+      type: "string",
+      description: "Enter the złoty amounts in the PLN fields, then set this to PLN.",
+      options: { list: ["PLN", "EUR", "USD", "GBP"], layout: "radio", direction: "horizontal" },
+      hidden: ({ value }) => !value || value === "PLN",
     }),
     defineField({
       name: "image",
@@ -82,12 +87,11 @@ export const plan = defineType({
     select: {
       title: "title.en",
       price: "price",
-      currency: "currency",
+      priceEur: "priceEur",
       media: "image",
     },
-    prepare({ title, price, currency, media }) {
-      const symbols: Record<string, string> = { PLN: "zł", EUR: "€", USD: "$", GBP: "£" };
-      return { title, subtitle: `${price ?? "—"} ${symbols[currency ?? "PLN"] ?? currency}`, media };
+    prepare({ title, price, priceEur, media }) {
+      return { title, subtitle: `${price ?? "—"} zł / ${priceEur ?? "—"} €`, media };
     },
   },
 });
